@@ -410,6 +410,8 @@ namespace Stats.Dev
         private IEnumerator Hard(Book book)
         {
             string chart = Chart();
+            // The keyboard hook's keys below count only with the game's window in front: time for a click on it.
+            yield return Until(() => Application.isFocused, 20f);
             yield return Begin(() => Custom(chart), () =>
             {
                 StatsScreen.Toggle();
@@ -426,7 +428,9 @@ namespace Stats.Dev
             long before = run.Keys.Values.Sum();
             Async((SkyHook.KeyLabel.F, 3, true), (SkyHook.KeyLabel.J, 38, true), (SkyHook.KeyLabel.F, 3, false), (SkyHook.KeyLabel.K, 40, true), (SkyHook.KeyLabel.J, 38, false), (SkyHook.KeyLabel.K, 40, false));
             yield return null; yield return null; yield return null;
-            Check(run.Keys.Values.Sum() - before == 3, "three keys within one frame are three presses", string.Join(" ", run.Keys.Select(k => k.Key + "=" + k.Value)) + ", before " + before);
+            // The game drops the hook's keys while its window is not in front, and takes them only while the player has control.
+            Check(run.Keys.Values.Sum() - before == 3, "three keys within one frame are three presses", string.Join(" ", run.Keys.Select(k => k.Key + "=" + k.Value)) + ", before " + before
+                + ", focused " + Application.isFocused + ", state " + c.stateMachine?.GetState() + ", hook " + RDInput.asyncKeyboard.isActive + ", left in the queue " + AsyncInputManager.keyQueue.Count);
 
             // As in a free-roam part.
             c.gameworld = false;

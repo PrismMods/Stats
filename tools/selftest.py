@@ -14,6 +14,11 @@ shutil.rmtree(OUT,ignore_errors=True); shutil.rmtree(KEEP,ignore_errors=True); o
 places=[p for p in ('User','UserData','Mods/Topaz','Mods/Sapphire','Mods/Quartz/UserData') if os.path.isdir(f'{G}/{p}')]
 for p in places: shutil.copytree(f'{G}/{p}',f'{KEEP}/{p}')
 had=os.path.isdir(G+'/PrismStats'); os.makedirs(G+'/PrismStats',exist_ok=True)
+# The test presses F and J; Topaz's key limiter would drop them. The copy in KEEP puts the player's setting back.
+limiter=G+'/Mods/Topaz/Settings.xml'
+if os.path.exists(limiter):
+    xml=open(limiter,encoding='utf-8').read(); off=xml.replace('<KeyLimiterEnabled>true<','<KeyLimiterEnabled>false<')
+    if off!=xml: open(limiter,'w',encoding='utf-8').write(off)
 open(G+'/PrismStats/selftest','w').write(OUT+'|'+WHAT)
 main=glob.glob(W+'/cli/bin/*.dart')[0]
 b=subprocess.Popen(['dart','run',main,'backend'],cwd=W+'/cli',stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
@@ -33,6 +38,8 @@ try:
     print('play',ask('play',{'steam':True},job=True)); t=time.time()
     while not running() and time.time()-t<60: time.sleep(1)
     print('running' if running() else 'did not start'); log=OUT+'/selftest.log'
+    # Started from a script, the game opens behind other windows and drops its keyboard hook's keys there: the hard mode
+    # waits 20 s at the menu for a click on the game's window, and its check of those keys fails without one.
     quiet=time.time(); size=-1
     while running() and time.time()-quiet<30:
         now=sum(os.path.getsize(f) for f in glob.glob(OUT+'/**',recursive=True))
