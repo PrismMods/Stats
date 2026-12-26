@@ -1,0 +1,10 @@
+bin/
+obj/
+*.zip
+lib/*.dll
+.superpowers/
+build/
+.DS_Store
+__pycache__/
+Stats/Dev/hall.jpg
+docs/superpowers/
