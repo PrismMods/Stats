@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Offline tests: links the Stats sources that run without the game. Run with ../test.sh. -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <RollForward>Major</RollForward>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <DefineConstants>$(DefineConstants);DEMO</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        <Compile Include="../Stats/Core/*.cs" LinkBase="Core" />
+        <Compile Include="../Stats/Dev/Samples.cs" Link="Samples.cs" />
+        <Compile Include="../../PrismLib/PrismLib.UI/Toolkit/Reel/ReelWheel.cs" Link="ReelWheel.cs" />
+    </ItemGroup>
+</Project>
