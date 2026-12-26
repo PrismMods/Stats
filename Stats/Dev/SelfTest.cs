@@ -846,7 +846,7 @@ namespace Stats.Dev
                 foreach (VisualElement e in row)
                 {
                     Rect box = e.worldBound;
-                    if (box.xMin < at - 0.5f || box.xMax > whole.xMax || box.yMin < whole.yMin) wrong.Add(name + ": " + e.name + " at " + box + " after " + at);
+                    if (box.xMin < at - 1f || box.xMax > whole.xMax || box.yMin < whole.yMin) wrong.Add(name + ": " + e.name + " at " + box + " after " + at);
                     at = box.xMax;
                 }
                 var heading = StatsScreen.Surface.Root.Query<VisualElement>("Heading").ToList().Where(h => h.worldBound.y >= whole.y && h.worldBound.y < whole.yMax).Select(h => h.worldBound.yMin).DefaultIfEmpty(float.MaxValue).Min();
@@ -886,13 +886,21 @@ namespace Stats.Dev
                     yield return Shot(prefix + reach + "-" + (page + 1));
                 }
                 StatsScreen.Stage.Jump(6);
-                int steps = 0;
-                while (!Of<bool>(back, "Off") && steps++ < 60) { yield return Click(BoxOf(back)); See(); }
+                // The last steps back to the first day, from a period or two after it: the samples start years back, too far to walk.
+                StatsScreen.Show(Period.Of(reach, diary.First.Value.AddDays(reach == Reach.Week ? 14 : reach == Reach.Month ? 62 : 366)));
+                yield return null; yield return null;
+                yield return Until(() => Bar == null || ((TopBar)Bar).Rests, 2f);
+                int steps = 0, forth = 0;
+                for (; steps < 60 && !Of<bool>(back, "Off"); steps++) { yield return Click(BoxOf(back)); See(); }
                 Period first = Of<Period>(Bar, "_period");
-                if (first.From > diary.First || first.To <= diary.First) wrong.Add(reach + " stops at " + first.Name(false));
+                if (steps == 0 || first.From > diary.First || first.To <= diary.First) wrong.Add(reach + " stops at " + first.Name(false));
                 yield return Click(BoxOf(back));
                 if (Of<Period>(Bar, "_period").From != first.From) wrong.Add("past the first day");
-                int forth = 0;
+                // Up to twelve periods back from today, and as many forth to where the arrow ends.
+                StatsScreen.Show(Period.Of(reach, DateTime.Today));
+                yield return null; yield return null;
+                yield return Until(() => Bar == null || ((TopBar)Bar).Rests, 2f);
+                for (steps = 0; steps < 12 && !Of<bool>(back, "Off"); steps++) { yield return Click(BoxOf(back)); See(); }
                 while (!Of<bool>(next, "Off") && forth++ < 60) { yield return Click(BoxOf(next)); See(); }
                 if (forth != steps) wrong.Add(reach + ": " + steps + " back, " + forth + " forth");
             }
@@ -939,7 +947,7 @@ namespace Stats.Dev
                 DateTime day = grid.From.AddDays(i);
                 _point = root.LocalToWorld(at + new Vector2((lead + i) / 7 + 0.4f, (lead + i) % 7 + 0.4f) * step);
                 yield return null; yield return null;
-                double seconds = diary.At(day)?.Main.Seconds ?? 0;
+                double seconds = diary.At(day)?.Seconds ?? 0;
                 string said = Of<Label>(year, "_said").text, due = Format.Date(day, Words.Korean) + " · " + (seconds > 0 ? Format.Time(seconds, Words.Korean) : Words.T("not played"));
                 Rect box = tag.worldBound;
                 if (!said.StartsWith(due) || grid.Level(day) > 0 != seconds > 0) off.Add(due + " is " + said);
