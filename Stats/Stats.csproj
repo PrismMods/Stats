@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <!-- UMM: Unity Mod Manager and Celestine, entry LoaderUmm.cs. ML: MelonLoader, entry LoaderMl.cs. -->
+        <LoaderTarget Condition=" '$(LoaderTarget)' == '' ">UMM</LoaderTarget>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <AssemblyName>Stats</AssemblyName>
+        <RootNamespace>Stats</RootNamespace>
+        <Deterministic>true</Deterministic>
+        <DebugType>none</DebugType>
+        <!-- A demo button in the window, for trying the pages out. -->
+        <DefineConstants Condition="'$(Demo)' == 'true'">$(DefineConstants);DEMO</DefineConstants>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <OutputPath>bin/$(Configuration)/</OutputPath>
+        <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <GameRoot Condition=" '$(GameRoot)' == '' ">$(ADOFAI_ROOT)</GameRoot>
+        <GameRoot Condition=" '$(GameRoot)' == '' AND Exists('$(HOME)/.local/share/Steam/steamapps/common/A Dance of Fire and Ice') ">$(HOME)/.local/share/Steam/steamapps/common/A Dance of Fire and Ice</GameRoot>
+        <GameRoot Condition=" '$(GameRoot)' == '' ">$(HOME)/Library/Application Support/Steam/steamapps/common/A Dance of Fire and Ice</GameRoot>
+        <AdofaiManaged Condition=" Exists('$(GameRoot)/ADanceOfFireAndIce_Data/Managed/Assembly-CSharp.dll') ">$(GameRoot)/ADanceOfFireAndIce_Data/Managed</AdofaiManaged>
+        <AdofaiManaged Condition=" '$(AdofaiManaged)' == '' ">$(GameRoot)/ADanceOfFireAndIce.app/Contents/Resources/Data/Managed</AdofaiManaged>
+        <!-- Celestine, MelonLoader with UMMCompat, or native Unity Mod Manager. -->
+        <HarmonyDll Condition=" '$(HarmonyDll)' == '' AND Exists('$(GameRoot)/celestine/0Harmony.dll') ">$(GameRoot)/celestine/0Harmony.dll</HarmonyDll>
+        <HarmonyDll Condition=" '$(HarmonyDll)' == '' AND Exists('$(GameRoot)/MelonLoader/net472/0Harmony.dll') ">$(GameRoot)/MelonLoader/net472/0Harmony.dll</HarmonyDll>
+        <HarmonyDll Condition=" '$(HarmonyDll)' == '' ">$(AdofaiManaged)/UnityModManager/0Harmony.dll</HarmonyDll>
+        <UmmDll Condition=" '$(UmmDll)' == '' AND Exists('$(GameRoot)/celestine/UnityModManager.dll') ">$(GameRoot)/celestine/UnityModManager.dll</UmmDll>
+        <UmmDll Condition=" '$(UmmDll)' == '' AND Exists('$(GameRoot)/UserLibs/UnityModManager.dll') ">$(GameRoot)/UserLibs/UnityModManager.dll</UmmDll>
+        <UmmDll Condition=" '$(UmmDll)' == '' ">$(AdofaiManaged)/UnityModManager/UnityModManager.dll</UmmDll>
+        <!-- MelonLoader's own DLL, not celestine/MelonLoader.dll: that is Celestine's stand-in and lacks parts of it. -->
+        <MelonDll Condition=" '$(MelonDll)' == '' AND Exists('$(GameRoot)/MelonLoader/net35/MelonLoader.dll') ">$(GameRoot)/MelonLoader/net35/MelonLoader.dll</MelonDll>
+        <MelonDll Condition=" '$(MelonDll)' == '' ">$(MSBuildProjectDirectory)/../../Celestine/vendor/melonloader/MelonLoader.dll</MelonDll>
+    </PropertyGroup>
+    <PropertyGroup Condition=" '$(LoaderTarget)' == 'ML' ">
+        <IntermediateOutputPath>obj/ml/$(Configuration)/</IntermediateOutputPath>
+        <OutputPath>bin/ml/$(Configuration)/</OutputPath>
+    </PropertyGroup>
+    <ItemDefinitionGroup>
+        <Reference><Private>False</Private></Reference>
+    </ItemDefinitionGroup>
+    <ItemGroup Condition=" '$(LoaderTarget)' == 'ML' ">
+        <Compile Remove="LoaderUmm.cs;Util/ModReload.cs" />
+        <!-- The Harmony MelonLoader 0.7 ships. The alias hides MelonLoader's global Harmony namespace. -->
+        <PackageReference Include="HarmonyX" Version="2.10.2" PrivateAssets="all" ExcludeAssets="runtime" />
+        <Reference Include="MelonLoader"><HintPath>$(MelonDll)</HintPath><Aliases>ML</Aliases></Reference>
+    </ItemGroup>
+    <ItemGroup Condition=" '$(LoaderTarget)' != 'ML' ">
+        <Compile Remove="LoaderMl.cs" />
+        <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath></Reference>
+        <Reference Include="UnityModManager"><HintPath>$(UmmDll)</HintPath></Reference>
+    </ItemGroup>
+    <ItemGroup>
+        <Reference Include="Assembly-CSharp"><HintPath>$(AdofaiManaged)/Assembly-CSharp.dll</HintPath></Reference>
+        <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(AdofaiManaged)/Assembly-CSharp-firstpass.dll</HintPath></Reference>
+        <Reference Include="RDTools"><HintPath>$(AdofaiManaged)/RDTools.dll</HintPath></Reference>
+        <Reference Include="SkyHook.Unity"><HintPath>$(AdofaiManaged)/SkyHook.Unity.dll</HintPath></Reference>
+        <Reference Include="Newtonsoft.Json"><HintPath>$(AdofaiManaged)/Newtonsoft.Json.dll</HintPath></Reference>
+        <Reference Include="PrismLib.UI"><HintPath>$(MSBuildProjectDirectory)/../lib/PrismLib.UI.dll</HintPath></Reference>
+        <Reference Include="Facet.0.2"><HintPath>$(MSBuildProjectDirectory)/../lib/Facet.0.2.dll</HintPath></Reference>
+        <Reference Include="UnityEngine"><HintPath>$(AdofaiManaged)/UnityEngine.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.CoreModule"><HintPath>$(AdofaiManaged)/UnityEngine.CoreModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.AudioModule"><HintPath>$(AdofaiManaged)/UnityEngine.AudioModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(AdofaiManaged)/UnityEngine.IMGUIModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(AdofaiManaged)/UnityEngine.InputLegacyModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(AdofaiManaged)/UnityEngine.ImageConversionModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.ScreenCaptureModule"><HintPath>$(AdofaiManaged)/UnityEngine.ScreenCaptureModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.TextCoreFontEngineModule"><HintPath>$(AdofaiManaged)/UnityEngine.TextCoreFontEngineModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.TextCoreTextEngineModule"><HintPath>$(AdofaiManaged)/UnityEngine.TextCoreTextEngineModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(AdofaiManaged)/UnityEngine.TextRenderingModule.dll</HintPath></Reference>
+        <Reference Include="Unity.TextMeshPro"><HintPath>$(AdofaiManaged)/Unity.TextMeshPro.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.UI"><HintPath>$(AdofaiManaged)/UnityEngine.UI.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.UIElementsModule"><HintPath>$(AdofaiManaged)/UnityEngine.UIElementsModule.dll</HintPath></Reference>
+        <Reference Include="UnityEngine.UIModule"><HintPath>$(AdofaiManaged)/UnityEngine.UIModule.dll</HintPath></Reference>
+    </ItemGroup>
+    <!-- The demo's frame of a level: from someone else's video, so it is in no repo (.gitignore) and in no release. -->
+    <ItemGroup Condition="('$(Demo)' == 'true' OR '$(Configuration)' == 'Debug') AND Exists('Dev/hall.jpg')">
+        <EmbeddedResource Include="Dev/hall.jpg" LogicalName="hall.jpg" />
+    </ItemGroup>
+</Project>

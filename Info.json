@@ -1,0 +1,11 @@
+{
+  "Id": "Stats",
+  "DisplayName": "Stats",
+  "Author": "PrismMods",
+  "Version": "0.1.0",
+  "ManagerVersion": "0.32.4.0",
+  "AssemblyName": "Stats.dll",
+  "EntryMethod": "Stats.LoaderUmm.Load",
+  "HomePage": "https://github.com/PrismMods/Stats",
+  "Repository": "https://raw.githubusercontent.com/PrismMods/Stats/main/repository.json"
+}
