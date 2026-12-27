@@ -8,6 +8,13 @@
 
   [![Latest Release](https://img.shields.io/github/v/release/PrismMods/Stats?include_prereleases&sort=date&label=release&logo=github&style=flat-square)](https://github.com/PrismMods/Stats/releases)
   [![Downloads](https://img.shields.io/github/downloads/PrismMods/Stats/total?style=flat-square&logo=github&label=downloads)](https://github.com/PrismMods/Stats/releases)
+
+  <img src="readme/keypresses_kr.png" width="49%" alt="키 입력 페이지: 전체 횟수와 횟수에 따라 색이 달라지는 키보드">
+  <img src="readme/judgements_kr.png" width="49%" alt="판정 페이지: 평균 X-정확도와 판정별 횟수">
+  <img src="readme/clears_kr.png" width="49%" alt="클리어 페이지: 클리어와 완벽한 플레이">
+  <img src="readme/when-you-play_kr.png" width="49%" alt="플레이 패턴 페이지: 플레이한 날 달력과 시간대별 플레이 시간">
+  <img src="readme/over-time_kr.png" width="49%" alt="기간별 추이 페이지: 플레이 시간과 평균 X-정확도 그래프">
+  <img src="readme/extras_kr.png" width="49%" alt="그 밖의 기록 페이지: 플레이 횟수, 플레이한 레벨, 최대 퍼펙트 콤보 등">
 </div>
 <br>
 

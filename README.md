@@ -8,6 +8,13 @@
 
   [![Latest Release](https://img.shields.io/github/v/release/PrismMods/Stats?include_prereleases&sort=date&label=release&logo=github&style=flat-square)](https://github.com/PrismMods/Stats/releases)
   [![Downloads](https://img.shields.io/github/downloads/PrismMods/Stats/total?style=flat-square&logo=github&label=downloads)](https://github.com/PrismMods/Stats/releases)
+
+  <img src="readme/keypresses.png" width="49%" alt="Keypresses page: the total and a keyboard shaded by count">
+  <img src="readme/judgements.png" width="49%" alt="Judgements page: the average X-Accuracy and the count of each judgement">
+  <img src="readme/clears.png" width="49%" alt="Clears page: clears and pure perfects">
+  <img src="readme/when-you-play.png" width="49%" alt="When you play page: a calendar of the days played and the time played by hour">
+  <img src="readme/over-time.png" width="49%" alt="Over time page: graphs of the time played and the average X-Accuracy">
+  <img src="readme/extras.png" width="49%" alt="Extras page: runs, levels played, longest perfect combo and more">
 </div>
 <br>
 
