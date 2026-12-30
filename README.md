@@ -18,13 +18,13 @@
 </div>
 <br>
 
-Stats records what you play in A Dance of Fire and Ice (ADOFAI) and shows it as numbers, graphs and lists. Recording starts when you install the mod: earlier play is not included.
+Stats records what you play in A Dance of Fire and Ice (ADOFAI) and shows it as numbers, graphs and lists. Recording starts when you install the mod, so earlier play is not included.
 
 It needs ADOFAI 3.4, does not work on 3.3 or earlier, and is tested on 3.4.0 on macOS only. **Windows and Linux are untested.** The mod is in English and Korean.
 
 ## Install
 
-There are two downloads. Install only one of them.
+Two downloads are available; install only one of them.
 
 | Mod loader | File |
 |---|---|
@@ -48,7 +48,7 @@ A mod loader is a program that starts mods together with the game. On macOS and 
 2. Download `ML-Stats-<version>.zip` from the [releases page](https://github.com/PrismMods/Stats/releases).
 3. In Steam, right-click **A Dance of Fire and Ice** and choose **Manage** > **Browse local files**. The game folder opens.
 4. Open the zip, then open the `Mods` folder inside it. It contains a file named `Stats.dll` and a folder named `StatsFiles`.
-5. Drag `Stats.dll` and `StatsFiles` into the `Mods` folder in the game folder. Do not drag the zip's `Mods` folder itself: macOS would replace yours and delete every mod in it.
+5. Drag `Stats.dll` and `StatsFiles` into the `Mods` folder in the game folder. Do not drag the `Mods` folder itself out of the zip, because macOS would replace your existing folder and delete every mod in it.
 6. Start the game and press **Alt+S** (**Option+S** on a Mac). Stats opens.
 
 ## Controls
@@ -107,13 +107,13 @@ The pages before **Practice** show the main numbers, with these exceptions, whic
 - Tiles that the level plays by itself.
 - With no-fail, everything after your first miss except time and keypresses. Such a run is not a clear.
 
-**Real attempts.** A real attempt is a run from the beginning on the **Strict** difficulty that gets past 10% of the level with more than 95% X-Accuracy (both changeable). Every clear is one too. In the main numbers, judgements, deaths and average XAcc come from real attempts only. **Practice** and **Speed trials** use every counted run.
+**Real attempts.** A real attempt is a run from the beginning on the **Strict** difficulty that gets past 10% of the level with more than 95% X-Accuracy (both changeable). Every clear also counts as a real attempt. In the main numbers, judgements, deaths and average XAcc come from real attempts only. **Practice** and **Speed trials** use every counted run.
 
 **Strict only.** Clears, no-miss clears and pure perfects also need **Strict**. If you play only on Normal or Lenient, they stay at zero, and the main numbers have no judgements, deaths or average XAcc.
 
 **Average XAcc.** The miss that ends a run counts as a death, not as a judgement. The average can therefore be higher than the X-Accuracy in the game.
 
-**Practice sections.** No-miss and pure perfect sections count only at 100% pitch on **Strict**. A section lasts to its end, or to a death after at least 10 judgements. The misses that caused the death are left out.
+**Practice sections.** No-miss and pure perfect sections count only at 100% pitch on **Strict**. A section lasts to its end, or to a death after at least 10 judgements. The misses that caused the death do not count.
 
 On the **Practice** page, drag the ends of the slider to limit the pitches, or click one pitch to see it alone. The most used difficulty is under each pitch.
 
@@ -135,7 +135,7 @@ Click a percentage to type a value. The two percentages apply to new runs only.
 
 Your record stays on your computer. Stats does not upload it.
 
-**Network use.** Each time the game starts, Stats asks GitHub for the list of its releases, and downloads a newer version if there is one. The request contains nothing about your play. GitHub receives your IP address, as with any download. There is no setting to turn this off.
+**Network use.** Each time the game starts, Stats asks GitHub for the list of its releases, and downloads a newer version if there is one. The request contains nothing about your play. GitHub receives your IP address, as with any download. You cannot turn this check off.
 
 **Storage.** Everything is in the `PrismStats` folder in the game folder:
 
@@ -154,7 +154,7 @@ Your record stays on your computer. Stats does not upload it.
 
 ## Updates
 
-Stats installs a new version by itself and shows a card in the game. The new version runs from the next start of the game. Your record and settings stay.
+Stats installs a new version automatically and shows a card in the game. The new version takes effect the next time the game starts. Your record and settings stay.
 
 ## Uninstall
 
