@@ -8,3 +8,6 @@ build/
 __pycache__/
 Stats/Dev/hall.jpg
 docs/superpowers/
+
+# Agent rules, kept locally
+/agents/
